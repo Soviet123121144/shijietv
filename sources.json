@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-07T22:30:00+08:00",
+  "sources": [
+    { "name": "Clun 综合", "url": "https://clun.top/jsm.json", "minApi": 16, "weight": 40, "note": "站点最多的综合配置" },
+    { "name": "Clun Box", "url": "https://clun.top/box.json", "minApi": 16, "weight": 35, "note": "轻量综合配置" },
+    { "name": "Clun A", "url": "https://clun.top/aa.json", "minApi": 16, "weight": 20, "note": "备用线路" },
+    { "name": "Clun B", "url": "https://clun.top/bb.json", "minApi": 16, "weight": 18, "note": "备用线路" },
+    { "name": "Clun F", "url": "https://clun.top/fun.json", "minApi": 16, "weight": 15, "note": "备用线路" }
+  ]
+}

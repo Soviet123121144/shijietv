@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>视界 TV · 源清单</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; padding: 48px 24px; background: #0d0f13; color: #e6e8ee;
+         font: 15px/1.7 -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; }
+  main { max-width: 760px; margin: 0 auto; }
+  h1 { font-size: 26px; margin: 0 0 6px; }
+  .sub { color: #9aa3b2; margin-bottom: 28px; }
+  .card { background: #161a21; border: 1px solid #232935; border-radius: 12px; padding: 18px 20px; margin-bottom: 16px; }
+  a { color: #6fb3ff; text-decoration: none; }
+  code { background: #1e2430; padding: 2px 6px; border-radius: 5px; font-size: 13px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  td, th { text-align: left; padding: 8px 10px; border-bottom: 1px solid #232935; }
+  th { color: #9aa3b2; font-weight: 500; }
+  .tag { color: #7ddc9a; }
+</style>
+</head>
+<body>
+<main>
+  <h1>视界 TV · 源清单</h1>
+  <div class="sub">电视端每隔 6 小时自动读取这份清单，无需手动添加配置源。</div>
+
+  <div class="card">
+    <div>清单地址：<a href="./sources.json"><code>https://soviet123121144.github.io/shijietv/sources.json</code></a></div>
+    <div>状态：<span class="tag">● 在线</span>　版本：<span id="ver">—</span>　条目：<span id="cnt">—</span></div>
+  </div>
+
+  <div class="card">
+    <table>
+      <thead><tr><th>名称</th><th>地址</th><th>最低 API</th><th>权重</th></tr></thead>
+      <tbody id="rows"><tr><td colspan="4">加载中…</td></tr></tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    维护方式：直接编辑仓库里的 <code>sources.json</code> 并提交，Pages 会自动重新发布，电视端下一轮检查（或手动「立即检查」）即可生效。<br>
+    清单里消失的源会自动下线；<code>minApi</code> 高于电视系统版本的条目会被自动过滤（电视为 Android 4.1 / API 16）。
+  </div>
+</main>
+<script>
+fetch('./sources.json?t=' + Date.now())
+  .then(function (r) { return r.json(); })
+  .then(function (data) {
+    var list = data.sources || data.urls || [];
+    document.getElementById('ver').textContent = data.version || '—';
+    document.getElementById('cnt').textContent = list.length;
+    var rows = list.map(function (item) {
+      var name = item.name || '未命名';
+      var url = item.url || item;
+      var minApi = item.minApi == null ? 16 : item.minApi;
+      var weight = item.weight == null ? '—' : item.weight;
+      return '<tr><td>' + name + '</td><td><code>' + url + '</code></td><td>' + minApi + '</td><td>' + weight + '</td></tr>';
+    }).join('');
+    document.getElementById('rows').innerHTML = rows || '<tr><td colspan="4">清单为空</td></tr>';
+  })
+  .catch(function () {
+    document.getElementById('rows').innerHTML = '<tr><td colspan="4">清单加载失败</td></tr>';
+  });
+</script>
+</body>
+</html>
