@@ -1,8 +1,16 @@
 {
-  "version": 2,
-  "updatedAt": "2026-12-07T22:40:00+08:00",
+  "version": 3,
+  "updatedAt": "2026-12-08T22:20:00+08:00",
   "sources": [
     { "name": "雨呢接口（多仓）", "url": "https://clun.top/", "minApi": 16, "weight": 50, "note": "导航页多仓，自动展开成多条线路" },
-    { "name": "Clun F", "url": "https://clun.top/fun.json", "minApi": 16, "weight": 15, "note": "独立大配置" }
+    { "name": "Clun F", "url": "https://clun.top/fun.json", "minApi": 16, "weight": 15, "note": "独立大配置" },
+    { "name": "无邪优选仓（多仓）", "url": "https://gh-proxy.com/https://raw.githubusercontent.com/wxrjck/-YSC-/refs/heads/main/wx.json", "minApi": 16, "weight": 55, "note": "多仓导航，自动展开成 3 条子仓" },
+    { "name": "分享者线路 001", "url": "https://ghproxy.net/https://raw.githubusercontent.com/maoystv/6/main/001.json", "minApi": 16, "weight": 50, "note": "168 站点，35 个直连可播" },
+    { "name": "影视仓 m 配置", "url": "https://ghfast.top/https://raw.githubusercontent.com/liu673cn/box/main/m.json", "minApi": 16, "weight": 30, "note": "234 站点，15 个直连采集站" },
+    { "name": "短剧频道", "url": "http://box.ufuzi.com/tv/qq/%E7%9F%AD%E5%89%A7%E9%A2%91%E9%81%93/api.json", "minApi": 21, "weight": 20, "note": "35 个短剧站点，以 Spider 为主" },
+    { "name": "加高 js 合集", "url": "https://gh-proxy.com/https://raw.githubusercontent.com/gaotianliuyun/gao/master/js.json", "minApi": 21, "weight": 25, "note": "298 站点，以 Spider 为主" },
+    { "name": "摸鱼 6800", "url": "https://6800.kstore.vip/fish.json", "minApi": 21, "weight": 20, "note": "104 个 Spider 站点" },
+    { "name": "玩偶 wex", "url": "https://9280.kstore.vip/newwex.json", "minApi": 21, "weight": 20, "note": "97 个 Spider 站点" },
+    { "name": "简单电视 top98", "url": "http://home.jundie.top:81/top98.json", "minApi": 21, "weight": 15, "note": "24 个站点，含 2 个直连" }
   ]
 }
